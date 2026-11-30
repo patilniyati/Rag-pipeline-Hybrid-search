@@ -24,7 +24,7 @@ class Chunk:
     page: int | None = None
     format: str = ""
 
-# ---------- the three strategies: text in, list of pieces out ----------
+#Three strategies
 
 def fixed_split(text: str) -> list[str]:
     """Baseline: cut every CHUNK_SIZE characters, ignoring meaning."""
@@ -132,7 +132,7 @@ def merge_small_sections(sections):
                        "text": "\n\n".join(parts)})
     return merged
 
-# ---------- reading sections, writing chunks ----------
+#reading sections, writing chunks
 
 def chunk_document(doc_dir: Path, strategy: str) -> list[Chunk]:
     split_fn, use_prefix, params = STRATEGIES[strategy]
